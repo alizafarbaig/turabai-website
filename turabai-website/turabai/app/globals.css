@@ -1,0 +1,19 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--sand:252 240 221;--card:255 248 236;--ink:42 22 8;--mute:105 76 52;--line:232 205 168;--accent:150 70 8}
+.dark{--sand:28 16 9;--card:44 26 14;--ink:251 239 220;--mute:207 180 147;--line:86 56 34;--accent:245 165 85}
+@layer base{html{scroll-behavior:smooth}body{@apply bg-sand text-ink font-body antialiased}:focus-visible{@apply outline outline-2 outline-offset-2 outline-accent}}
+@layer components{
+ .wrap{@apply mx-auto w-full max-w-6xl px-5}
+ .h1{@apply font-display text-4xl sm:text-5xl font-bold leading-[1.08] tracking-tight}
+ .h2{@apply font-display text-2xl sm:text-3xl font-bold tracking-tight}
+ .card{@apply rounded-2xl border border-line bg-card p-5}
+ .btn{@apply inline-flex items-center justify-center rounded-full bg-[#9A4708] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#7c3805] disabled:opacity-60}
+ .btn-ghost{@apply inline-flex items-center justify-center rounded-full border border-ink/30 px-5 py-3 text-sm font-semibold transition hover:border-sun}
+ .field{@apply mt-1 w-full rounded-lg border border-line bg-card px-3 py-2.5 text-ink}
+ .prose-s h2{@apply font-display text-2xl font-bold mt-8 mb-2}.prose-s p{@apply mb-4 text-mute}
+}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.sunrise{animation:sunrise 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sunrise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
